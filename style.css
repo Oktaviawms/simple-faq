@@ -1,0 +1,117 @@
+/* Font Inter disimpan lokal agar tampil sama walau tanpa internet */
+@font-face {
+  font-family: Inter;
+  src: url("resources/fonts/inter.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --teks: #030616;
+  --putih: #fff;
+  --abu: #f8fafc;
+  --garis: #d2d5da;
+  --link: #4e80ee;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  letter-spacing: -0.009em;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: Inter, system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.2;
+  color: var(--teks);
+  background: var(--abu);
+}
+
+/* ===== Header ===== */
+.header {
+  background: var(--putih);
+  text-align: center;
+  padding: 72px 24px;
+}
+
+.header h1 {
+  font-size: 36px;
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* ===== Konten: desktop (1280px) ===== */
+.faq {
+  width: 100%;
+  max-width: 718px; /* 670px isi + 2 x 24px padding */
+  margin: 0 auto;
+  padding: 72px 24px;
+}
+
+.faq section + section {
+  border-top: 1px solid var(--garis);
+  margin-top: 40px;
+  padding-top: 40px;
+}
+
+.faq h2 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 32px;
+}
+
+.faq ol,
+.faq ul {
+  margin: 24px 0 16px;
+  padding-left: 24px;
+  line-height: 2; /* jarak antarbaris daftar = 32px */
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Penanda tautan yang sedang dipilih dengan tombol Tab */
+a:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ===== Tablet (1024px) =====
+   Sesuai desain, tampilannya sama dengan desktop: kolom 670px di tengah,
+   jadi tidak perlu aturan tambahan. */
+
+/* ===== Mobile (640px ke bawah) ===== */
+@media (max-width: 640px) {
+  .faq {
+    max-width: none;
+    padding: 64px 24px;
+  }
+}
+
+/* ===== Ponsel kecil (412px, sesuai folder design) ===== */
+@media (max-width: 412px) {
+  .faq {
+    padding-left: 36px;
+    padding-right: 36px;
+  }
+}
+
+/* Layar lebar: beri ruang kanan pada daftar agar pemotongan barisnya sama dengan desain */
+@media (min-width: 641px) {
+  .faq ol,
+  .faq ul {
+    padding-right: 32px;
+  }
+}
